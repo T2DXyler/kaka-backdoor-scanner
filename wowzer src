@@ -7,8 +7,6 @@ zzzz    kkkk  k  k k  k k  k k  k     i i i d::::d    d::::d
  zzzzz kkkk k kkkk kkkk kkkk kkkk kkkk kkkk  d::::::dddd d
 ]=]
 
-local TweenService = game:GetService("TweenService")
-
 -- Instances: 33 | Scripts: 3 | Modules: 3
 local G2L = {};
 
@@ -196,47 +194,58 @@ G2L["1a"]["Position"] = UDim2.new(0, 10, 1, -60);
 G2L["1a"]["Visible"] = false;
 G2L["1a"]["Image"] = [[rbxassetid://79813729564282]];
 
+-- StarterGui.Z3r0kidd Controller.MinimizeLogo.UICorner
+G2L["1b"] = Instance.new("UICorner", G2L["1a"]);
+G2L["1b"]["CornerRadius"] = UDim.new(0, 1);
+
+-- StarterGui.Z3r0kidd Controller.MinimizeLogo.UIStroke
+G2L["1c"] = Instance.new("UIStroke", G2L["1a"]);
+G2L["1c"]["Color"] = Color3.fromRGB(255, 0, 0);
+G2L["1c"]["Thickness"] = 2;
+
 -- StarterGui.Z3r0kidd Controller.LocalScript
-G2L["1b"] = Instance.new("LocalScript", G2L["1"]);
+G2L["1d"] = Instance.new("LocalScript", G2L["1"]);
 
 -- StarterGui.Z3r0kidd Controller.Dragify
-G2L["1c"] = Instance.new("LocalScript", G2L["1"]);
-G2L["1c"]["Name"] = [[Dragify]];
+G2L["1e"] = Instance.new("LocalScript", G2L["1"]);
+G2L["1e"]["Name"] = [[Dragify]];
 
 -- StarterGui.Z3r0kidd Controller.Rainbow
-G2L["1d"] = Instance.new("LocalScript", G2L["1"]);
-G2L["1d"]["Name"] = [[Rainbow]];
+G2L["1f"] = Instance.new("LocalScript", G2L["1"]);
+G2L["1f"]["Name"] = [[Rainbow]];
 
 -- StarterGui.Z3r0kidd Controller.SpinLogo
-G2L["1e"] = Instance.new("LocalScript", G2L["1a"]);
-G2L["1e"]["Name"] = [[SpinLogo]];
+G2L["20"] = Instance.new("LocalScript", G2L["1a"]);
+G2L["20"]["Name"] = [[SpinLogo]];
 
 -- StarterGui.Z3r0kidd Controller.Rainbow
-local function C_1d()
-local script = G2L["1d"];
+local function C_1f()
+local script = G2L["1f"];
 	-- Final Rainbow Script
 	local mainStroke = script.Parent.Main.UIStroke
 	local executorStroke = script.Parent.ExecutorWindow.UIStroke
-	local targetStrokes = {mainStroke, executorStroke}
+	local logoStroke = script.Parent.MinimizeLogo.UIStroke -- Added logo stroke
+	local targetStrokes = {mainStroke, executorStroke, logoStroke} -- Added logo stroke to targets
 	
 	local time = 0
-	local speed = 3
+	local speed = 2 -- Adjusted speed for smoothness
 
 	game:GetService("RunService").Heartbeat:Connect(function(deltaTime)
 		time = time + deltaTime * speed
 		
 		local hue = (time % 1)
-		local color = Color3.fromHSV(hue, 1, 1)
+		-- Using a smoother color palette
+		local color = Color3.fromHSV(hue, 0.8, 1)
 		
 		for _, stroke in targetStrokes do
 			stroke.Color = color
 		end
 	end)
 end;
-task.spawn(C_1d);
+task.spawn(C_1f);
 -- StarterGui.Z3r0kidd Controller.SpinLogo
-local function C_1e()
-local script = G2L["1e"];
+local function C_20()
+local script = G2L["20"];
 	local logo = script.Parent
 	logo.Rotation = 0
 
@@ -244,10 +253,10 @@ local script = G2L["1e"];
 		logo.Rotation = (logo.Rotation + 5) % 360
 	end
 end;
-task.spawn(C_1e);
+task.spawn(C_20);
 -- StarterGui.Z3r0kidd Controller.LocalScript
-local function C_1b()
-local script = G2L["1b"];
+local function C_1d()
+local script = G2L["1d"];
 	local searching = false
 	local backdoor = nil
 	local backdoorFound = false
@@ -442,10 +451,10 @@ local script = G2L["1b"];
 		end
 	end)
 end;
-task.spawn(C_1b);
+task.spawn(C_1d);
 -- StarterGui.Z3r0kidd Controller.Dragify
-local function C_1c()
-local script = G2L["1c"];
+local function C_1e()
+local script = G2L["1e"];
 	local UserInputService = game:GetService("UserInputService")
 	local TweenService = game:GetService("TweenService")
 
@@ -481,6 +490,6 @@ local script = G2L["1c"];
 	makeDraggable(script.Parent.Main)
 	makeDraggable(script.Parent.ExecutorWindow)
 end;
-task.spawn(C_1c);
+task.spawn(C_1e);
 
 return G2L["1"], require;
